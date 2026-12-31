@@ -12,6 +12,7 @@ export const CIV = ['burak', 'cemal', 'deniz', 'elif', 'kemal', 'mehmet', 'nermi
 export const SKINS = [['sofor', 'Taksici', 'Cabbie'], ['burak', 'Burak', 'Burak'], ['elif', 'Elif', 'Elif'], ['kemal', 'Kemal', 'Kemal'], ['james', 'James', 'James'], ['selin', 'Selin', 'Selin'], ['usta', 'Usta', 'Foreman'], ['cemal', 'Cemal', 'Cemal'], ['deniz', 'Deniz', 'Deniz'], ['mehmet', 'Mehmet', 'Mehmet'], ['nermin', 'Nermin', 'Nermin'], ['rahip', 'Peder', 'Father'], ['palyaco', 'Palyaço', 'Clown'], ['polis', 'Polis', 'Officer'], ['swat', 'Özel Tim', 'SWAT'], ['asker', 'Asker', 'Soldier']];
 // kıyafet renkleri: [üst, alt, güç]
 const TOP = [0xb8322a, 0x2d5fa8, 0xd8b13a, 0x3f7d4a, 0xe4e0d6, 0x6d4a8c, 0xd06a2c, 0x2a8f98, 0x8f8f94, 0xc97f93, 0x7a4a30, 0x9fb7d0], BOT = [0x2c3a55, 0x6b5a44, 0x23262b, 0x8c8474, 0x3f4f3c, 0x4a6285];
+export const TOPS = TOP;
 const lin = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
 const TINT = Array.from({ length: 16 }, (_, i) => i ? [lin(TOP[(i * 5) % 12]), lin(BOT[(i * 7) % 6]), i % 8 == 7 ? 0 : .82] : [[1, 1, 1], [1, 1, 1], 0]).concat([0x1f7a3a, 0x1d4fa8, 0x5b2a94, 0xc79a12].map(h => [lin(h), lin(0x1a1c20), .95])), PLAIN = { rahip: 1, polis: 1, swat: 1, asker: 1, palyaco: 1 };
 let AN = null; const B = {}; // kemik adı -> sıra
@@ -51,7 +52,7 @@ export class Person {
     if (s.dir && w.mv > .1) { // yana yürürken kalça döner, omuz sabit kalır
       const d = clamp(s.dir, -1.2, 1.2) * w.mv; pre('Hips', [0, 1, 0], d); pre('Spine1', [0, 1, 0], -d); }
     this.g.updateMatrixWorld(true); const yaw = this.g.rotation.y, fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -fz, rz = fx;
-    this.cr = lerp(this.cr || 0, s.crouch && w.sit < .3 ? 1 : 0, Math.min(1, dt * 9)); if (this.cr > .02) { // çömelme: kalça iner, ayaklar yerinde kalır
+    this.cr = lerp(this.cr || 0, s.crouch && w.sit < .3 ? +s.crouch : 0, Math.min(1, dt * 9)); if (this.cr > .02) { // çömelme: kalça iner, ayaklar yerinde kalır
       const F = ['Left', 'Right'].map(S => [b[S + 'Foot'].getWorldPosition(new V()), b[S + 'Foot'].getWorldQuaternion(new Q())]); b.Hips.position.y -= .40 * this.cr; pre('Spine', [rx, 0, rz], -.38 * this.cr); pre('Neck', [rx, 0, rz], .3 * this.cr); this.g.updateMatrixWorld(true); ['Left', 'Right'].forEach((S, i) => { const sd = i ? 1 : -1; ik(b[S + 'UpLeg'], b[S + 'Leg'], b[S + 'Foot'], F[i][0], new V(fx + rx * sd * .25, .15, fz + rz * sd * .25), 1); const f = b[S + 'Foot']; f.parent.getWorldQuaternion(_q2).invert(); f.quaternion.copy(_q2.multiply(F[i][1])); f.updateMatrixWorld(true); }); }
     if (s.led) for (const [S, sd] of [['Left', -1], ['Right', 1]]) ik(b[S + 'Arm'], b[S + 'ForeArm'], b[S + 'Hand'], _d.clone().set(s.led[0] + rx * sd * .2, s.led[1] + .02, s.led[2] + rz * sd * .2), new V(rx * sd, -.4, rz * sd), 1);
     if (s.spr) { b.Spine2.getWorldPosition(_d); ik(b.RightArm, b.RightForeArm, b.RightHand, _d.clone().add(new V(rx * (.1 + Math.sin(performance.now() / 260) * .28) + fx * .55, .05 + Math.sin(performance.now() / 170) * .16, rz * (.1 + Math.sin(performance.now() / 260) * .28) + fz * .55)), new V(rx, -1, rz), 1); }
