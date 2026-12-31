@@ -9,6 +9,7 @@ A realistic, multiplayer open-world city game that runs in your browser. No inst
 - A hand-shaped city with nine districts, a harbor, a coast, a suspension bridge, an airport island and mountain roads
 - Day and night, rain, fog and storms, shared by everyone in the room
 - 22 vehicles: cars, a bicycle, motorcycle, bus, fire truck, trucks, boat, helicopter, plane and tank, with drifting, damage, nitro, hydraulics and tuning
+- Nothing teleports: the cab you call drives over and takes you, a driver brings your car, a pilot lands your helicopter, and police follow you into shops
 - Every shop has a door: 24 kinds of store plus cafes, a hospital, police HQ, fire station, hotel and night club, each with its own interior, staff and customers
 - Apartment lobbies with an elevator to the roof, and houses you can break into at night
 - 25 blocks held by four crews: recruit people, spray 24 walls, fight three-wave turf wars and earn from the blocks you hold
