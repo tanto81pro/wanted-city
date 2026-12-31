@@ -4,7 +4,7 @@ import { Veh, VT } from './cars.js';
 import { Ped } from './sim.js';
 import { CIV } from './people.js';
 import { GK, GUNS } from './guns.js';
-const VK = Object.keys(VT), SK = [...CIV, 'polis', 'swat', 'asker', 'palyaco'], ST = ['walk', 'hands', 'stand', 'aim', 'sit'], COL = ['#ffb347', '#6fdc9a', '#5a9cff', '#ff7ad0', '#ffe14a', '#7ae0e0', '#ff7a5a', '#b48aff', '#a0e05a', '#e0c0a0', '#ff5a7a', '#8ab0ff'];
+const VK = Object.keys(VT), SK = [...CIV, 'polis', 'swat', 'asker', 'palyaco', 'james'], ST = ['walk', 'hands', 'stand', 'aim', 'sit'], COL = ['#ffb347', '#6fdc9a', '#5a9cff', '#ff7ad0', '#ffe14a', '#7ae0e0', '#ff7a5a', '#b48aff', '#a0e05a', '#e0c0a0', '#ff5a7a', '#8ab0ff'];
 const buf = new ArrayBuffer(15000), D = new DataView(buf); const q8 = a => clamp(Math.round(angd(0, a) / Math.PI * 127), -127, 127), q16 = a => clamp(Math.round(angd(0, a) / Math.PI * 32767), -32767, 32767), r8 = v => v / 127 * Math.PI, r16 = v => v / 32767 * Math.PI, lin = h => [((h >> 16) & 255), (h >> 8) & 255, h & 255];
 export class Sync {
   constructor() { this.t = 0; this.n = 0; }

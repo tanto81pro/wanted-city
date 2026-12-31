@@ -8,7 +8,7 @@ import { patch } from './mats.js';
 import { mrg } from './world.js';
 import { gunGeo } from './guns.js';
 const V = T.Vector3, Q = T.Quaternion, _a = new V(), _b = new V(), _c = new V(), _d = new V(), _q = new Q(), _q2 = new Q(), _q3 = new Q(), _m = new T.Matrix4();
-export const CIV = ['burak', 'cemal', 'deniz', 'elif', 'james', 'kemal', 'mehmet', 'nermin', 'rahip', 'selin', 'sofor', 'usta'], FEM = { deniz: 1, elif: 1, nermin: 1, selin: 1 };
+export const CIV = ['burak', 'cemal', 'deniz', 'elif', 'kemal', 'mehmet', 'nermin', 'rahip', 'selin', 'sofor', 'usta'], FEM = { deniz: 1, elif: 1, nermin: 1, selin: 1 };
 export const SKINS = [['sofor', 'Taksici', 'Cabbie'], ['burak', 'Burak', 'Burak'], ['elif', 'Elif', 'Elif'], ['kemal', 'Kemal', 'Kemal'], ['james', 'James', 'James'], ['selin', 'Selin', 'Selin'], ['usta', 'Usta', 'Foreman'], ['cemal', 'Cemal', 'Cemal'], ['deniz', 'Deniz', 'Deniz'], ['mehmet', 'Mehmet', 'Mehmet'], ['nermin', 'Nermin', 'Nermin'], ['rahip', 'Peder', 'Father'], ['palyaco', 'Palyaço', 'Clown'], ['polis', 'Polis', 'Officer'], ['swat', 'Özel Tim', 'SWAT'], ['asker', 'Asker', 'Soldier']];
 // kıyafet renkleri: [üst, alt, güç]
 const TOP = [0xb8322a, 0x2d5fa8, 0xd8b13a, 0x3f7d4a, 0xe4e0d6, 0x6d4a8c, 0xd06a2c, 0x2a8f98, 0x8f8f94, 0xc97f93, 0x7a4a30, 0x9fb7d0], BOT = [0x2c3a55, 0x6b5a44, 0x23262b, 0x8c8474, 0x3f4f3c, 0x4a6285];
