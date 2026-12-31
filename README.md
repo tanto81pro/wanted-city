@@ -10,7 +10,7 @@ A realistic, multiplayer open-world city game that runs in your browser. No inst
 - Day and night, rain, fog and storms, shared by everyone in the room
 - 20 vehicles: cars, a motorcycle, bus, trucks, boat, helicopter, plane and tank, with drifting, damage, nitro and tuning
 - A living street: people on benches, joggers, umbrellas in the rain, pigeons and gulls, simit carts, purse snatchers, broken-down cars and armored cash vans
-- Winter snow, New Year lights and midnight fireworks in season
+- Day, night and rain, with optional snow in the settings
 - Fishing, photo mode, cabs to your waypoint and 24 trophies
 - Traffic that obeys lights, pedestrians who react, and a six-star wanted level with patrols, SWAT, helicopters, roadblocks and a tank
 - 10 weapons, bank and store robberies, 11 story missions, taxi, courier, ambulance, patrol, car orders, street and air races, homes, businesses and 50 hidden packages
