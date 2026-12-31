@@ -8,14 +8,21 @@ A realistic, multiplayer open-world city game that runs in your browser. No inst
 
 - A hand-shaped city with nine districts, a harbor, a coast, a suspension bridge, an airport island and mountain roads
 - Day and night, rain, fog and storms, shared by everyone in the room
-- 20 vehicles: cars, a motorcycle, bus, trucks, boat, helicopter, plane and tank, with drifting, damage, nitro and tuning
+- 22 vehicles: cars, a bicycle, motorcycle, bus, fire truck, trucks, boat, helicopter, plane and tank, with drifting, damage, nitro, hydraulics and tuning
+- 25 blocks held by four crews: recruit people, spray 24 walls, fight three-wave turf wars and earn from the blocks you hold
+- Emergency services that really turn up: paramedics revive people, fire trucks put out burning cars, and traffic pulls over for sirens
+- People get in their parked cars and drive off, wait at bus stops and take cabs. You can ride the bus or a cab too
+- Stray dogs and cats, gas stations and fuel, cash machines, speed cameras
 - A living street: people on benches, joggers, umbrellas in the rain, pigeons and gulls, simit carts, purse snatchers, broken-down cars and armored cash vans
 - Day, night and rain, with optional snow in the settings
-- Fishing, photo mode, cabs to your waypoint and 24 trophies
+- Fishing, photo mode, a cinematic car camera, climbing and crouching, and 31 trophies
 - Traffic that obeys lights, pedestrians who react, and a six-star wanted level with patrols, SWAT, helicopters, roadblocks and a tank
-- 10 weapons, bank and store robberies, 11 story missions, taxi, courier, ambulance, patrol, car orders, street and air races, homes, businesses and 50 hidden packages
+- 11 weapons, bank and store robberies, 17 story missions, a driving school with medals, homes, businesses and 50 hidden packages
+- Jobs: taxi, courier, ambulance, firefighting, bus route, trucking, patrol, car orders, street and air races
 - Up to 12 players per room: ride in the same car, share a chase, or fight it out
 - Turkish and English, keyboard and mouse or touch
+
+![A crew on its block](gorsel/ekip.webp)
 
 ## Türkçe
 

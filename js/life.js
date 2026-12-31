@@ -32,7 +32,14 @@ export const ACH = [
   ['fisek', ['Kutlama', 'Celebration'], ['Havai fişek at', 'Launch a firework'], 100, () => (S().fisek || 0) >= 1],
   ['balik', ['Balıkçı', 'Fisherman'], ['İskelede 10 balık tut', 'Catch 10 fish at a pier'], 900, () => (S().balik || 0) >= 10],
   ['foto', ['Fotoğrafçı', 'Photographer'], ['Fotoğraf çek', 'Take a photo'], 100, () => (S().foto || 0) >= 1],
-  ['hik', ['Şehrin sahibi', 'Owner of the city'], ['Bütün görevleri bitir', 'Finish every mission'], 10000, () => P.ms >= 11]];
+  ['hik', ['Şehrin sahibi', 'Owner of the city'], ['Bütün görevleri bitir', 'Finish every mission'], 10000, () => P.ms >= 11],
+  ['mah1', ['Mahalleli', 'Local'], ['Rakip bir mahalleyi al', 'Take over a rival block'], 1000, () => (S().mah || 0) >= 1],
+  ['mah2', ['Tek mahalle', 'One neighborhood'], ['İkinci bölümü bitir', 'Finish chapter two'], 15000, () => P.ms >= 17],
+  ['tag1', ['Duvarların dili', 'Writing on the wall'], ['10 duvarı boya', 'Spray 10 walls'], 1200, () => (P.tag || []).length >= 10],
+  ['okul', ['Direksiyon ustası', 'Ace driver'], ['Sürücü okulunda bir altın al', 'Earn a gold at the driving school'], 700, () => (P.okul || []).some(x => x == 3)],
+  ['itf', ['Kahraman', 'Hero'], ['5 yangın söndür', 'Put out 5 fires'], 1500, () => (S().itf || 0) >= 5],
+  ['dur', ['Son durak', 'Last stop'], ['Otobüsle 16 durağa uğra', 'Serve 16 bus stops'], 900, () => (S().durak || 0) >= 16],
+  ['hayv', ['Sokağın dostu', 'Friend of the street'], ['5 kedi ya da köpek sev', 'Pet 5 cats or dogs'], 250, () => (S().sev || 0) >= 5]];
 
 export class Life {
   constructor(scene, Q) {
