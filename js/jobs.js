@@ -17,7 +17,7 @@ export class Jobs {
   gps() { const q = this.mk.find(q => q.gps !== 0) || G.life && G.life.mk.find(q => q.gps !== 0 && G.life.ev && this.wp == null && Math.hypot(q.x - G.me.x, q.z - G.me.z) < 400); return q || this.wp || null; }
   // ---- etkileşim
   update(dt) {
-    const m = G.me; this.draw(); this.near = null; if (G.inter) this.inside(dt); else if (!m.dead && !m.tr && !m.rag) this.outside(dt); if (this.need2) { if (G.life && G.life.ev) this.near = { t: this.need2.t, f: () => { } }; else this.need2 = null; } if (this.wp && Math.hypot(this.wp.x - m.x, this.wp.z - m.z) < 14) { this.wp = null; }
+    const m = G.me; this.draw(); this.near = null; if (G.inter) this.inside(dt); else if (!m.dead && !m.tr && !m.rag) this.outside(dt); if (this.need2) { if (G.life && G.life.ev) this.near = { t: this.need2.t, f: () => { } }; else this.need2 = null; } if (!this.near && !m.veh && !m.dead && m.y > -100) this.near = this.near2 || G.sokak && G.sokak.near() || null; if (this.wp && Math.hypot(this.wp.x - m.x, this.wp.z - m.z) < 14) { this.wp = null; }
     if (this.cur) { try { this.cur.up(dt); } catch (e) { console.error(e); this.end(); } } this.packs(dt); this.ptk -= dt; if (this.ptk <= 0) { this.ptk = 1.5; this.spots(); this.income(); } for (const p of [...G.picks]) { p.t = (p.t ?? 90) - dt; const d = Math.hypot(p.x - m.x, p.z - m.z); if (d < 1.3 && Math.abs(p.y - m.y) < 1.6 && !m.dead && !m.veh) this.grab(p); else if (p.t <= 0) this.delPick(p); }
     if (this.near) { G.ui.prompt(this.near.t); if (G.play.hit('KeyE') || G.play.tch.use) { G.play.tch.use = 0; const f = this.near.f; f(); } } else G.ui.prompt(null);
   }

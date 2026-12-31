@@ -98,7 +98,7 @@ let vid = 1;
 export class Veh {
   constructor(type, x, y, z, yaw, col, id) { this.kind = 'v'; this.type = type; this.t = VT[type]; this.id = id || 'v' + (vid++); this.x = x; this.y = y; this.z = z; this.yaw = yaw; this.vx = this.vy = this.vz = 0; this.wy = 0; this.pit = this.rol = 0; this.steer = 0; this.wrot = 0; this.hp = this.t.hp; this.dF = this.dR = 0; this.col = DEF[type] != null ? DEF[type] : col ?? PAINT[0]; this.pt = lin(this.col); this.mode = 'free'; this.own = true; this.seats = Array(this.t.seats).fill(null); this.thr = 0; this.brk = 0; this.stIn = 0; this.hb = 0; this.lights = 0; this.siren = 0; this.door = 0; this.rot = 0; this.rs = 0; this.up = 0; this.tyaw = 0; this.fire = 0; this.dead = 0; this.mx = new T.Matrix4(); this.nitro = 1; this.tune = {}; this.slip = 0; this.gnd = 1; this.age = 0; this.sus = [0, 0, 0, 0]; this.ax = 0; this.lat = 0; }
   paint(c) { this.col = c; this.pt = lin(c); }
-  get drv() { return this.seats[0]; }
+  get drv() { return this.seats[0] || this.npc; }
   speed() { return Math.hypot(this.vx, this.vz); }
   fwd() { return this.vx * Math.sin(this.yaw) + this.vz * Math.cos(this.yaw); }
   corners(e = 0) { const s = Math.sin(this.yaw), c = Math.cos(this.yaw), w = this.t.w + e, l = this.t.l + e; return [[w, l], [-w, l], [-w, -l], [w, -l]].map(([a, b]) => [this.x + a * c + b * s, this.z - a * s + b * c]); }
