@@ -54,7 +54,7 @@ export function makeMats(Q) {
     map: `vec3 A=texture2D(asf,vWP.xz/5.).rgb;vec3 A2=texture2D(asf,vWP.zx/17.3+.37).rgb;vec3 n1=texture2D(uNoise,vWP.xz/61.).rgb;float n2=texture2D(uNoise,vWP.xz/9.7).r;
 float lum=dot(A,vec3(.33))*.62+dot(A2,vec3(.33))*.38;vec3 col=mix(vec3(.040,.041,.044),vec3(.150,.148,.146),clamp(lum*1.7+n1.r*.35-.22,0.,1.));float x=vL.x,s=vL.y,hw=vR.x,cls=vR.y,da=vR.z,db=vR.w;float dn=min(da,db);
 float ax=abs(x);float lane=cls<1.5&&cls>.5?abs(ax-3.7):9.;float wt=(cls>.5&&cls<1.5)?min(abs(abs(ax-2.)-.8),abs(abs(ax-5.5)-.8)):abs(abs(ax-1.9)-.8);wtS=wt;col*=mix(.84,1.,smoothstep(.0,.55,wt));col*=1.+.10*smoothstep(1.2,0.,abs(ax-hw+.5));
-float seam=step(.62,h11(floor(s/23.)+floor(hw)*7.+floor(vWP.x/90.)));col=mix(col,vec3(.045),seam*.55*step(abs(fract(s/23.)-.5),.16)*step(x*sign(h11(floor(s/23.))-.5),-.4));
+float seam=step(.62,h11(floor(s/23.)+floor(hw+.3)*7.));col=mix(col,vec3(.045),seam*.55*step(abs(fract(s/23.)-.5),.16)*step(x*sign(h11(floor(s/23.))-.5),-.4));
 float on=smoothstep(-.1,.1,dn),mk=0.;vec3 mc=vec3(.80,.80,.77);if(hw<50.){
 if(cls>.5&&cls<1.5){mk=max(ln(x,.14,.06),ln(x,-.14,.06))*on;mk=max(mk,ln(ax,3.7,.065)*step(fract(s/9.),.42)*on);mk=max(mk,ln(ax,hw-.35,.06)*on);}
 else if(cls<.5){mk=ln(x,0.,.06)*step(fract(s/7.),.5)*on;mk=max(mk,ln(ax,hw-2.4,.05)*on*step(9.,dn)*.75);}
