@@ -41,5 +41,5 @@ Tarayıcıda oynanan, çok oyunculu, gerçekçi açık dünya şehir oyunu. Oda 
 ## Credits
 
 - Idea, design and testing: tanto81pro. Code: written with Claude. Based on our Minecraft mod Wanted City.
-- People: MakeHuman and Ara 3D (CC0). Motion: mocap.cs.cmu.edu (created with funding from NSF EIA-0196217).
+- People: MakeHuman and Ara 3D (CC0). Motion: mocap.cs.cmu.edu (created with funding from NSF EIA-0196217). Extra motion: Universal Animation Library 1 and 2 by Quaternius (CC0).
 - Engine: [three.js](https://threejs.org) (MIT). Font: Barlow Condensed (OFL).
