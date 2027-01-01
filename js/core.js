@@ -1,5 +1,6 @@
 // Paylaşılan oyun durumu ve ortak yardımcılar
 import * as T from '../lib/three.module.js';
+import { yaz, oku, kazanc } from './kasa.js';
 import { clamp, lerp } from './map.js';
 export const G = { map: null, W: null, fx: null, snd: null, net: null, cars: null, me: null, vehs: new Map(), peds: new Map(), players: new Map(), picks: [], t: 0, dt: 0, lang: 0, taken: new Set(), pvp: 1, t0: Date.now(), hour: 12, set: {}, noti: [], paused: 0 };
 export const T_ = (a, b) => G.lang ? b : a; export const L_ = p => G.lang ? p[1] : p[0];
@@ -8,12 +9,12 @@ export const rnd = (a, b) => a + Math.random() * (b - a), pick = L => L[Math.ran
 export const store = { get: (k, d) => { try { const v = localStorage.getItem('wc_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('wc_' + k, JSON.stringify(v)); return 1; } catch { return 0; } } };
 // içerideki kişinin şehirdeki yeri: kapının önü
 export const yer = o => o.y < -100 && o.inside ? o.inside : o;
-export const send = (o, to) => G.net && G.net.up && G.net.send(o, to);
+export const send = (o, to) => { if (!G.net || !G.net.up) return; G.gidis && G.gidis(o, to); return G.net.send(o, to); };
 // ---- kayıt
 export const P = { cash: 350, bank: 0, wp: { yumruk: 1 }, am: {}, arm: 0, own: [], garage: [], packs: [], sk: 0, done: {}, st: { sure: 0, oldu: 0, polis: 0, is: 0, kacis: 0, soygun: 0, km: 0, atla: 0, yaris: 0, kazanc: 0 }, inc: {}, ms: 0, tut: 0, best: {} };
-export function load() { Object.assign(P, store.get('kayit', {})); P.st = { ...{ sure: 0, oldu: 0, polis: 0, is: 0, kacis: 0, soygun: 0, km: 0, atla: 0, yaris: 0, kazanc: 0 }, ...P.st }; }
-export const save = () => { try { G.topla && G.topla(); } catch (e) { console.error(e); } if (!store.set('kayit', P) && G.kyt && !G.kyh) { G.kyh = 1; G.ui.note(T_('Tarayıcı kayda izin vermiyor, ilerlemen saklanmayacak', 'Your browser blocks saving, progress will be lost'), 'red'); } };
-export function money(n, why) { P.cash = Math.max(0, Math.round(P.cash + n)); if (n > 0) { P.st.kazanc += Math.round(n); G.snd.play('cash', { v: .5 }); } G.ui.cash(n, why); }
+export function load() { Object.assign(P, oku(store)); P.st = { ...{ sure: 0, oldu: 0, polis: 0, is: 0, kacis: 0, soygun: 0, km: 0, atla: 0, yaris: 0, kazanc: 0 }, ...P.st }; }
+export const save = () => { try { G.topla && G.topla(); } catch (e) { console.error(e); } if (!yaz(store, P) && G.kyt && !G.kyh) { G.kyh = 1; G.ui.note(T_('Tarayıcı kayda izin vermiyor, ilerlemen saklanmayacak', 'Your browser blocks saving, progress will be lost'), 'red'); } };
+export function money(n, why) { kazanc(n); P.cash = Math.max(0, Math.round(P.cash + n)); if (n > 0) { P.st.kazanc += Math.round(n); G.snd.play('cash', { v: .5 }); } G.ui.cash(n, why); }
 export const fmt = n => '$' + Math.round(n).toLocaleString(G.lang ? 'en-US' : 'tr-TR');
 // ---- suçlar ve yıldızlar (Wanted City kuralları)
 const HEAT = [0, .5, 4, 9, 18, 30, 46]; export const CR = { dovme: [1, 1, .15, 'Saldırı', 'Assault'], cinayet: [1, 2.6, 0, 'Cinayet', 'Murder'], polisvur: [2, 2, .15, 'Polise saldırı', 'Assault on an officer'], polisoldur: [3, 4, 0, 'Polis öldürme', 'Officer down'], ates: [1, .6, 0, 'Silah sesi', 'Shots fired'], gasp: [1, 1.6, .15, 'Araç gaspı', 'Carjacking'], polisarac: [2, 2.5, .15, 'Polis aracı çalma', 'Police car theft'], soygun: [2, 3, .15, 'Soygun', 'Robbery'], banka: [4, 8, .15, 'Banka soygunu', 'Bank heist'], patlama: [2, 2.5, .15, 'Patlama', 'Explosion'], ucak: [2, 3, .15, 'Hava aracı çalma', 'Aircraft theft'], hirsiz: [1, 1.2, .15, 'Araç hırsızlığı', 'Car theft'], evgir: [2, 2, .15, 'Eve girme', 'Burglary'], ezme: [1, 1.4, .4, 'Yayaya çarpma', 'Hit and run'] };
