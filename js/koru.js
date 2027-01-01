@@ -24,7 +24,10 @@ const K = {
   del(m, p) { const v = G.vehs.get(m.id) || G.peds.get(m.id); return !v || !v.own && v.owner == p.id; },
   suc(m) { return SUC.has(m.k) && G.t - vurdum < 15; },
   vi(m, p) { const v = G.vehs.get(m.id); if (!v || !(v.owner == p.id || p.veh === v) || !fin(m.c)) return 0; const t = {}; for (const k in m.tn || {}) if (/^[a-z]{2,5}$/.test(k)) t[k] = clamp(m.tn[k] | 0, 0, 3); m.tn = t; return 1; },
-  brk(m, p) { const q = G.map.props[m.id]; return !!q && uz(p, q.x, q.z) < 420; }, chat: (m, p) => kova(p, 'chat', 1), snd: (m, p) => fin(m.x, m.y, m.z) && uz(p, m.x, m.z) < 420 && kova(p, 'snd', 6), fis: (m, p) => fin(+m.x, +m.y, +m.z) && uz(p, m.x, m.z) < 60 && kova(p, 'fis', 1), mlk: (m, p) => kova(p, 'mlk', 1), skin: (m, p) => kova(p, 'skin', 2), pun: (m, p) => kova(p, 'pun', 5), not: (m, p) => kova(p, 'not', 1), ded: (m, p) => kova(p, 'ded', 1),
+  brk(m, p) { const q = G.map.props[m.id]; return !!q && uz(p, q.x, q.z) < 420; }, chat: (m, p) => kova(p, 'chat', 1), etk: (m, p) => kova(p, 'etk', 12), emo: (m, p) => kova(p, 'emo', 1.5), isr: (m, p) => fin(m.x, m.z) && kova(p, 'isr', .5),
+  // para gönderme: bir kişiden dakikada en çok 100.000
+  par(m, p) { const n = +m.n | 0; if (n < 1 || n > 50000) return 0; const q = p.pr && G.t - p.pr.t < 60 ? p.pr : p.pr = { t: G.t, n: 0 }; if (q.n + n > 100000) return 0; q.n += n; m.n = n; return 1; },
+  snd: (m, p) => fin(m.x, m.y, m.z) && uz(p, m.x, m.z) < 420 && kova(p, 'snd', 6), fis: (m, p) => fin(+m.x, +m.y, +m.z) && uz(p, m.x, m.z) < 60 && kova(p, 'fis', 1), mlk: (m, p) => kova(p, 'mlk', 1), skin: (m, p) => kova(p, 'skin', 2), pun: (m, p) => kova(p, 'pun', 5), not: (m, p) => kova(p, 'not', 1), ded: (m, p) => kova(p, 'ded', 1),
 };
 const ZARAR = new Set(['dm', 'dv', 'dp', 'bmp', 'boom', 'rk', 'gn', 'own', 'suc', 'del', 'fis', 'snd', 'brk', 'vi', 'sh']);
 export function bagla(on) { for (const t of Object.keys(K)) { const f = on[t]; if (!f) continue; on[t] = m => { const p = G.players.get(m.f); if (!p || p.hil && ZARAR.has(t)) return; if (K[t](m, p)) f(m); }; } const st = on.state; on.state = m => { const p = G.players.get(m.f); if (!p || !kova(p, 'st', 45)) return; st(m); izle(p); }; }
