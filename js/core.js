@@ -5,14 +5,14 @@ export const G = { map: null, W: null, fx: null, snd: null, net: null, cars: nul
 export const T_ = (a, b) => G.lang ? b : a; export const L_ = p => G.lang ? p[1] : p[0];
 export const nid = () => (Math.random() * 0x3ffffffe | 0) + 1; export const PARK = 0x40000000;
 export const rnd = (a, b) => a + Math.random() * (b - a), pick = L => L[Math.random() * L.length | 0], d2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z); export const angd = (a, b) => { let d = (b - a) % 6.283185307; if (d > Math.PI) d -= 6.283185307; if (d < -Math.PI) d += 6.283185307; return d; };
-export const store = { get: (k, d) => { try { const v = localStorage.getItem('wc_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('wc_' + k, JSON.stringify(v)); } catch { } } };
+export const store = { get: (k, d) => { try { const v = localStorage.getItem('wc_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('wc_' + k, JSON.stringify(v)); return 1; } catch { return 0; } } };
 // içerideki kişinin şehirdeki yeri: kapının önü
 export const yer = o => o.y < -100 && o.inside ? o.inside : o;
 export const send = (o, to) => G.net && G.net.up && G.net.send(o, to);
 // ---- kayıt
 export const P = { cash: 350, bank: 0, wp: { yumruk: 1 }, am: {}, arm: 0, own: [], garage: [], packs: [], sk: 0, done: {}, st: { sure: 0, oldu: 0, polis: 0, is: 0, kacis: 0, soygun: 0, km: 0, atla: 0, yaris: 0, kazanc: 0 }, inc: {}, ms: 0, tut: 0, best: {} };
 export function load() { Object.assign(P, store.get('kayit', {})); P.st = { ...{ sure: 0, oldu: 0, polis: 0, is: 0, kacis: 0, soygun: 0, km: 0, atla: 0, yaris: 0, kazanc: 0 }, ...P.st }; }
-export const save = () => store.set('kayit', P);
+export const save = () => { try { G.topla && G.topla(); } catch (e) { console.error(e); } if (!store.set('kayit', P) && G.kyt && !G.kyh) { G.kyh = 1; G.ui.note(T_('Tarayıcı kayda izin vermiyor, ilerlemen saklanmayacak', 'Your browser blocks saving, progress will be lost'), 'red'); } };
 export function money(n, why) { P.cash = Math.max(0, Math.round(P.cash + n)); if (n > 0) { P.st.kazanc += Math.round(n); G.snd.play('cash', { v: .5 }); } G.ui.cash(n, why); }
 export const fmt = n => '$' + Math.round(n).toLocaleString(G.lang ? 'en-US' : 'tr-TR');
 // ---- suçlar ve yıldızlar (Wanted City kuralları)
