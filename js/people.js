@@ -14,7 +14,7 @@ export const SKINS = [['sofor', 'Taksici', 'Cabbie'], ['burak', 'Burak', 'Burak'
 const TOP = [0xb8322a, 0x2d5fa8, 0xd8b13a, 0x3f7d4a, 0xe4e0d6, 0x6d4a8c, 0xd06a2c, 0x2a8f98, 0x8f8f94, 0xc97f93, 0x7a4a30, 0x9fb7d0], BOT = [0x2c3a55, 0x6b5a44, 0x23262b, 0x8c8474, 0x3f4f3c, 0x4a6285];
 export const TOPS = TOP;
 const lin = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
-const TINT = Array.from({ length: 16 }, (_, i) => i ? [lin(TOP[(i * 5) % 12]), lin(BOT[(i * 7) % 6]), i % 8 == 7 ? 0 : .82] : [[1, 1, 1], [1, 1, 1], 0]).concat([0x1f7a3a, 0x1d4fa8, 0x5b2a94, 0xc79a12].map(h => [lin(h), lin(0x1a1c20), .95])), PLAIN = { rahip: 1, polis: 1, swat: 1, asker: 1, palyaco: 1 };
+export const TINT = Array.from({ length: 16 }, (_, i) => i ? [lin(TOP[(i * 5) % 12]), lin(BOT[(i * 7) % 6]), i % 8 == 7 ? 0 : .82] : [[1, 1, 1], [1, 1, 1], 0]).concat([0x1f7a3a, 0x1d4fa8, 0x5b2a94, 0xc79a12].map(h => [lin(h), lin(0x1a1c20), .95])), PLAIN = { rahip: 1, polis: 1, swat: 1, asker: 1, palyaco: 1 };
 let AN = null; const B = {}; // kemik adı -> sıra
 const TP = {}; // şablonlar
 const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder);
