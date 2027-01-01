@@ -5,8 +5,8 @@ import { bx, cy, colG, mrg } from './world.js';
 import { canvasTex, patch } from './mats.js';
 import { CIV, TOPS } from './people.js';
 export const AD = ['ECZANE', 'FIRIN', 'KAHVECİ', 'BERBER', 'KEBAPÇI', 'ÇİÇEKÇİ', 'KİTABEVİ', 'BALIKÇI', 'TERZİ', 'KASAP', 'MANAV', 'PASTANE', 'KUYUMCU', 'TELEFONCU', 'EMLAK', 'ÇAY EVİ', 'LOKANTA', 'OPTİK', 'NALBUR', 'DÖNER', 'SAAT', 'MOBİLYA', 'TURİZM', 'HALICI'];
-const EN = ['Pharmacy', 'Bakery', 'Coffee shop', 'Barber', 'Kebab house', 'Florist', 'Bookstore', 'Fishmonger', 'Tailor', 'Butcher', 'Greengrocer', 'Patisserie', 'Jeweler', 'Phone shop', 'Real estate', 'Tea house', 'Restaurant', 'Optician', 'Hardware store', 'Doner shop', 'Watch shop', 'Furniture store', 'Travel agency', 'Carpet shop'];
-const TR = ['Eczane', 'Fırın', 'Kahveci', 'Berber', 'Kebapçı', 'Çiçekçi', 'Kitabevi', 'Balıkçı', 'Terzi', 'Kasap', 'Manav', 'Pastane', 'Kuyumcu', 'Telefoncu', 'Emlakçı', 'Çay evi', 'Lokanta', 'Optik', 'Nalbur', 'Dönerci', 'Saatçi', 'Mobilyacı', 'Turizm', 'Halıcı'];
+export const EN = ['Pharmacy', 'Bakery', 'Coffee shop', 'Barber', 'Kebab house', 'Florist', 'Bookstore', 'Fishmonger', 'Tailor', 'Butcher', 'Greengrocer', 'Patisserie', 'Jeweler', 'Phone shop', 'Real estate', 'Tea house', 'Restaurant', 'Optician', 'Hardware store', 'Doner shop', 'Watch shop', 'Furniture store', 'Travel agency', 'Carpet shop'];
+export const TR = ['Eczane', 'Fırın', 'Kahveci', 'Berber', 'Kebapçı', 'Çiçekçi', 'Kitabevi', 'Balıkçı', 'Terzi', 'Kasap', 'Manav', 'Pastane', 'Kuyumcu', 'Telefoncu', 'Emlakçı', 'Çay evi', 'Lokanta', 'Optik', 'Nalbur', 'Dönerci', 'Saatçi', 'Mobilyacı', 'Turizm', 'Halıcı'];
 export const adi = p => p.t == 'dkn' ? T_(TR[p.k], EN[p.k]) : p.t == 'apt' ? T_('Apartman', 'Apartment building') : p.t == 'evh' ? T_('Yabancı ev', 'Someone\'s home') : '';
 // ---- kapılar: tabelalı her dükkân, her apartman, her villa
 export function kapilar() {
@@ -15,7 +15,7 @@ export function kapilar() {
   for (const b of M.bld) if (b.door && !S.has(b.id) && !b.poi && !b.up && b.st != 4 && b.D != 'ada') { const d = b.door; add(b.D == 'tepe' || b.fl < 3 ? 'evh' : 'apt', 0, d.x, d.z, d.nx, d.nz, b); }
   const C = M.kapiC = new Map(); for (const p of L) { const k = (p.x / 24 | 0) + ',' + (p.z / 24 | 0); C.has(k) ? C.get(k).push(p) : C.set(k, [p]); }
 }
-export function kapiYakin(x, z, r, f) { const C = G.map.kapiC; if (!C) return; const a = Math.ceil(r / 24); const i = x / 24 | 0, j = z / 24 | 0; for (let u = -a; u <= a; u++) for (let v = -a; v <= a; v++) { const L = C.get((i + u) + ',' + (j + v)); if (L) for (const p of L) { const d = Math.hypot(p.x - x, p.z - z); if (d < r) f(p, d); } } }
+export function kapiYakin(x, z, r, f) { const C = G.map.kapiC; if (!C) return; const a = Math.ceil(r / 24); const i = x / 24 | 0, j = z / 24 | 0; for (let u = -a; u <= a; u++) for (let v = -a; v <= a; v++) { const L = C.get((i + u) + ',' + (j + v)); if (L) for (const p of L) { if (p.t == 'ars') continue; const d = Math.hypot(p.x - x, p.z - z); if (d < r) f(p, d); } } }
 export const mekan = id => id >= 1000 ? G.map.kapi && G.map.kapi[id - 1000] : G.map.pois[id];
 // ---- ölçü, duvar ve zemin: [genişlik, derinlik, yükseklik, duvar rengi, zemin]
 const YEM = [11, 11, 3.3, 0xdac8a8, 'fayans'], DUK = [9, 9.5, 3.2, 0xe4e0d6, 'fayans'];
@@ -82,15 +82,16 @@ export function dukkan(p) {
     8: () => [{ sw: '#e8e4da', t: T_('Kendi rengi', 'Original'), p: 60, f: () => ton(0) }, ...TOPS.slice(0, 11).map((c, i) => ({ sw: '#' + c.toString(16).padStart(6, '0'), t: '', p: 60, f: () => ton(TI(i)) }))],
     12: () => [{ t: T_('Altın kolye', 'Gold necklace'), s: T_('Annene hediye', 'A gift for your mom'), p: 900, f: () => { P.st.iyi = (P.st.iyi || 0) + 1; U.note(T_('Annen çok sevindi', 'Your mom loves it'), 'grn'); } }, cal()],
     13: () => [{ t: T_('Radar uyarı uygulaması', 'Speed camera app'), s: P.radar ? T_('Yüklü, radarlar haritada', 'Installed, cameras are on the map') : T_('Hız radarlarını haritada gösterir', 'Shows speed cameras on the map'), p: 250, dis: !!P.radar, f: () => { P.radar = 1; } }],
-    14: () => G.map.pois.filter(q => /^(ev|isyeri)$/.test(q.t) && !P.own.includes(q.id)).sort((a, b) => a.pr - b.pr).map(q => ({ t: T_(q.tr, q.en), s: fmt(q.pr) + (q.inc ? T_(` · dakikada ${fmt(q.inc)}`, ` · ${fmt(q.inc)} a minute`) : ''), f: () => git(T_(q.tr, q.en), q.rx, q.rz) })),
+    14: () => G.map.pois.filter(q => /^(ev|isyeri)$/.test(q.t) && !P.own.includes(q.id)).sort((a, b) => a.pr - b.pr).map(q => ({ t: T_(q.tr, q.en), s: fmt(q.pr) + (q.inc ? T_(` · dakikada ${fmt(q.inc)}`, ` · ${fmt(q.inc)} a minute`) : ''), f: () => git(T_(q.tr, q.en), q.rx, q.rz) })).concat(G.mulk.satilik(8).map(a => ({ t: T_('Arsa: ', 'Land: ') + L_(G.map.distName[a.D]), s: fmt(a.pr) + T_(' · ev, dükkân ya da apartman dikilir', ' · build a house, shop or flats'), f: () => git(T_('Arsa', 'The plot'), a.mx, a.mz) }))),
     17: () => [{ t: T_('Güneş gözlüğü', 'Sunglasses'), s: P.goz ? T_('Takılı', 'Wearing') : '', p: P.goz ? null : 90, f: () => { P.goz = P.goz ? 0 : 1; gorun(); } }],
     18: () => [{ t: T_('Beyzbol sopası', 'Baseball bat'), p: 120, dis: !!P.wp.sopa, f: () => G.play.give('sopa') }, { t: T_('Benzin bidonu', 'Jerry can'), s: T_(`Sende ${P.bidon || 0} tane. Araçta depo boşalınca E`, `You have ${P.bidon || 0}. Press E in a car low on fuel`), p: 45, f: () => { P.bidon = (P.bidon || 0) + 1; } }],
     20: () => [cal()],
-    21: () => [{ t: T_('Eve koltuk takımı', 'Sofa set for your home'), s: P.own.some(i => G.map.pois[i].t == 'ev') ? T_('Evin daha rahat', 'A comfier home') : T_('Önce bir ev al', 'Buy a home first'), p: 1500, dis: !P.own.some(i => G.map.pois[i].t == 'ev') || !!P.mob, f: () => { P.mob = 1; U.note(T_('Koltuklar evine yollandı', 'Your sofas are on the way'), 'grn'); } }],
+    21: () => [{ t: T_('Eve koltuk takımı', 'Sofa set for your home'), s: evim() ? T_('Evin daha rahat', 'A comfier home') : T_('Önce bir ev al', 'Buy a home first'), p: 1500, dis: !evim() || !!P.mob, f: () => { P.mob = 1; U.note(T_('Koltuklar evine yollandı', 'Your sofas are on the way'), 'grn'); } }],
     22: () => [['Havaalanı', 'Airport', 45, G.map.pois.find(q => q.t == 'hava')], ['Dağ manzarası', 'Mountain viewpoint', 30, G.map.pois.filter(q => q.t == 'manzara')[1]], ['Batı kıyısı', 'West coast', 25, G.map.pois.filter(q => q.t == 'manzara')[0]], ['İskele', 'Pier', 15, G.map.pois.find(q => q.t == 'iskele')]].filter(q => q[3]).map(([a, b, c, q]) => ({ t: T_(a, b), s: T_('Servis kapıya gelir', 'The shuttle comes to the door'), p: c, dis: WA.stars > 0 || !!J.cur || !!G.sehir.gl, f: () => { U.close(); G.sehir.servis({ x: q.rx, z: q.rz }); } })),
-    23: () => [{ t: T_('El dokuması halı', 'Handwoven rug'), s: P.own.some(i => G.map.pois[i].t == 'ev') ? T_('Evine serilir', 'Laid out in your home') : T_('Önce bir ev al', 'Buy a home first'), p: 800, dis: !P.own.some(i => G.map.pois[i].t == 'ev') || !!P.hali, f: () => { P.hali = 1; U.note(T_('Halı evine serildi', 'The rug is in your home'), 'grn'); } }],
+    23: () => [{ t: T_('El dokuması halı', 'Handwoven rug'), s: evim() ? T_('Evine serilir', 'Laid out in your home') : T_('Önce bir ev al', 'Buy a home first'), p: 800, dis: !evim() || !!P.hali, f: () => { P.hali = 1; U.note(T_('Halı evine serildi', 'The rug is in your home'), 'grn'); } }],
   }[k]; O && U.menu({ t: adi(p), items: O });
 }
+const evim = () => P.own.some(i => G.map.pois[i].t == 'ev') || G.mulk.evVar();
 const TI = i => { for (let t = 1; t < 16; t++) if ((t * 5) % 12 == i && t % 8 != 7) return t; return 1; };
 const ton = t => { P.ti = t; gorun(); G.ui.note(T_('Üzerine göre dikildi', 'Tailored to fit'), 'grn'); };
 // görünüşü kendinde ve odadakilerde yenile
