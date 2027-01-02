@@ -23,7 +23,11 @@ export class Jobs {
   update(dt) {
     const m = G.me; this.draw(); this.near = null; if (!G.inter) G.mes.yolaUp(dt); if (G.inter) { this.inside(dt); if (G.mes.v) this.near = G.mes.near(); else G.mes.canli(dt); } else if (!m.dead && !m.tr && !m.rag) { this.outside(dt); if (!this.near && G.plaj) this.near = G.plaj.yakin(); if (!this.near) this.near = G.laf.near(); } if (!G.inter && !m.dead && !m.tr && !(m.rag > 0)) { const q = this.cur && this.cur.near && this.cur.near() || (this.near ? null : G.mulk.near()); if (q) this.near = q; } if (this.need2) { if (G.life && G.life.ev) this.near = { t: this.need2.t, f: () => { } }; else this.need2 = null; } if (!this.near && !m.veh && !m.dead && m.y > -100) this.near = this.near2 || G.mah && G.mah.near() || G.sehir && G.sehir.near() || G.sokak && G.sokak.near() || null; if (!this.near && m.veh && G.sehir) this.near = G.sehir.nearV(); if (this.wp && Math.hypot(this.wp.x - m.x, this.wp.z - m.z) < 14) { this.wp = null; }
     this.iadeUp(dt); if (this.cur) { try { this.cur.up(dt); } catch (e) { console.error(e); this.end(); } } this.packs(dt); this.ptk -= dt; if (this.ptk <= 0) { this.ptk = 1.5; this.spots(); this.income(); } for (const p of [...G.picks]) { p.t = (p.t ?? 90) - dt; const d = Math.hypot(p.x - m.x, p.z - m.z); if (d < 1.3 && Math.abs(p.y - m.y) < 1.6 && !m.dead && !m.veh) this.grab(p); else if (p.t <= 0) this.delPick(p); }
-    if (this.near) { G.ui.prompt(this.near.t); if (G.play.hit('KeyE') || G.play.tch.use) { G.play.tch.use = 0; const f = this.near.f; f(); } } else G.ui.prompt(null);
+    this.ipk = 1;
+  }
+  // ipucu ve E tuşu: bütün bölümler yakındaki işi yazdıktan sonra çalışır
+  ipucu() {
+    if (!this.ipk) return; this.ipk = 0; if (this.near) { G.ui.prompt(this.near.t); if (G.play.hit('KeyE') || G.play.tch.use) { G.play.tch.use = 0; const f = this.near.f; f(); } } else G.ui.prompt(null);
   }
   delPick(p) { if (p.m) this.s.remove(p.m); G.picks = G.picks.filter(q => q !== p); }
   grab(p) { this.delPick(p); if (p.k == 'para') money(p.n); else if (p.k == 'silah') { G.play.give(p.g); G.snd.play('pickup', { v: .7 }); } else if (p.k == 'can') { G.me.hp = 100; G.snd.play('pickup', { v: .7 }); } else if (p.k == 'yelek') { G.me.arm = 100; G.snd.play('pickup', { v: .7 }); } p.f && p.f(); }
