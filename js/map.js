@@ -213,5 +213,7 @@ export function buildMap() {
   { const L = M.luna = { x: 338, z: 630, y: 2.95 }, d1 = M.deck; M.deck = (x, z) => x > L.x - 27 && x < L.x + 27 && z > L.z - 12 && z < L.z + 12 ? L.y : d1(x, z); openP('manzara', L.x, L.z, 0, { n: ['Lunapark', 'Funfair'] }); }
   // su araçları: yerler sona eklenir, eski kayıtlardaki sıra bozulmaz
   openP('uretim', M.tahX + 55.3, 569, 0, { sp: 'perv', y: 0 }); for (const [x, k] of [[-420, 8], [-420, 12], [480, -8]]) openP('uretim', x + k, coastZ(x) + 24, Math.PI, { sp: 'jet', y: 0 }); openP('manzara', M.tahX + 64, 560, 0, { n: ['Sazlık', 'The Marsh'] });
+  // gece buluşması: batı çıkışındaki eski tır parkı, her şeyden sonra boyanır ki eski yerler değişmesin
+  { const B = M.bul = { x: -801, z: 388 }, D = B.P = [[B.x - 43, B.z - 47], [B.x + 38, B.z - 47], [B.x + 38, B.z - 6.5], [B.x + 55, B.z - 6.5], [B.x + 55, B.z + 6.5], [B.x + 38, B.z + 6.5], [B.x + 38, B.z + 47], [B.x - 43, B.z + 47]]; polyFill(D, S.LOT, v => v != S.ROAD && v != S.WALK); const f = t => !(t[0] > B.x - 47 && t[0] < B.x + 58 && t[1] > B.z - 51 && t[1] < B.z + 51); M.trees = M.trees.filter(f); M.forest = M.forest.filter(f); M.props = M.props.filter(o => !(o.x > B.x - 47 && o.x < B.x + 50 && o.z > B.z - 51 && o.z < B.z + 51)); openP('manzara', B.x + 30, B.z, 0, { n: ['Eski Tır Parkı', 'Old Truck Park'] }); }
   return M;
 }
