@@ -23,7 +23,7 @@ vec2 e=smoothstep(vec2(0.),vec2(.10,.07),uv)*smoothstep(vec2(1.),vec2(.90,.93),u
 #endif
 #ifdef NDL
 uniform vec4 uDL[NDL],uDC[NDL],uDD[NDL];uniform int uDN;
-void dynL(vec3 P,vec3 N,vec3 V,float ro,inout vec3 df,inout vec3 sp){for(int i=0;i<NDL;i++){if(i>=uDN)break;vec3 l=uDL[i].xyz-P;float d2=dot(l,l),r=uDL[i].w;if(d2>r*r)continue;l/=sqrt(d2);float q=d2/(r*r);q=1.-q*q;float a=q*q/(d2+1.2);if(uDD[i].w>-1.5){float c=dot(-l,uDD[i].xyz);a*=smoothstep(uDD[i].w,mix(uDD[i].w,1.,.6),c);}float nl=max(dot(N,l),0.);vec3 e=uDC[i].rgb*a;df+=e*nl;vec3 h=normalize(l+V);float al=max(ro*ro,.004),nh=max(dot(N,h),0.),dd=nh*nh*(al*al-1.)+1.;sp+=e*nl*min(al*al/(3.1416*dd*dd)*.25,60.)*(.04+.96*pow(1.-max(dot(V,h),0.),5.));}}
+void dynL(vec3 P,vec3 N,vec3 V,float ro,inout vec3 df,inout vec3 sp){for(int i=0;i<NDL;i++){if(i>=uDN)break;vec3 l=uDL[i].xyz-P;float d2=dot(l,l),r=uDL[i].w;if(d2>r*r)continue;l/=sqrt(d2);float q=d2/(r*r);q=1.-q*q;bool hf=uDD[i].w>.7;float a=q*q/(hf?d2*.06+10.:d2+1.2);if(uDD[i].w>-1.5){float c=dot(-l,uDD[i].xyz);a*=smoothstep(uDD[i].w,mix(uDD[i].w,1.,.6),c);}float nl=max(dot(N,l),0.);if(hf)nl=max(nl,.30*smoothstep(0.,.02,nl));vec3 e=uDC[i].rgb*a;df+=e*nl;vec3 h=normalize(l+V);float al=max(ro*ro,.004),nh=max(dot(N,h),0.),dd=nh*nh*(al*al-1.)+1.;sp+=e*nl*min(al*al/(3.1416*dd*dd)*.25,60.)*(.04+.96*pow(1.-max(dot(V,h),0.),5.));}}
 #endif
 vec3 fogIt(vec3 c){vec3 v=vWP-cameraPosition;float d=length(v);v/=d;float hy=clamp(exp(-max(0.,(vWP.y+cameraPosition.y)*.5-20.)/160.),.25,1.);float f=1.-exp(-pow(d*uFogD*hy,1.25));vec3 k=mix(uFogC,uFogS,pow(max(dot(v,uSun),0.),6.));return mix(c,k,clamp(f,0.,1.));}
 `;
