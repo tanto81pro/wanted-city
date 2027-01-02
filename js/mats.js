@@ -16,10 +16,10 @@ vec4 city(vec2 p){return texture2D(uCity,p/3072.+.5);}
 float farSh(vec3 p){if(uFar<.5||uSun.y<.02)return 1.;float d=length(p.xz-cameraPosition.xz);float w=smoothstep(uSh*.82,uSh*.98,d);if(w<=0.)return 1.;vec3 s=uSun/max(.08,length(uSun.xz));float o=0.;p.y+=.6;for(int i=1;i<=FSN;i++){float t=float(i*i)*FSK+2.;vec3 q=p+s*t;if(length(s.xz)<.01)break;o=max(o,smoothstep(0.,2.5+t*.05,city(q.xz).r*320.-q.y));}return 1.-o*w;}
 #ifdef WSSR
 uniform sampler2D uPrev;uniform mat4 uPVP;uniform float uSsr;
-vec4 ssr(vec3 P,vec3 R,float ro){if(uSsr<.5||R.y<-.3)return vec4(0.);float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float cd=distance(P,cameraPosition);float s=.35+cd*.035,t=.25+s*j;vec2 uv=vec2(0.);float hit=0.;vec2 sz=vec2(textureSize(uPrev,0));
+vec4 ssr(vec3 P,vec3 R,float ro){if(uSsr<.5||R.y<-.3)return vec4(0.);float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float cd=distance(P,cameraPosition),yk=1.-smoothstep(35.,80.,cameraPosition.y-P.y)*smoothstep(140.,380.,cd);if(yk<.01)return vec4(0.);float s=.35+cd*.035,t=.25+s*j;vec2 uv=vec2(0.);float hit=0.;vec2 sz=vec2(textureSize(uPrev,0));
 for(int i=0;i<WSSR;i++){vec4 c=uPVP*vec4(P+R*t,1.);if(c.w<.15)break;uv=c.xy/c.w*.5+.5;if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)break;float z=texelFetch(uPrev,ivec2(uv*sz),0).a;float d=c.w-z;if(d>.02){if(d<s*1.5+.3+c.w*.01)hit=1.;break;}s*=1.24;t+=s;}
 if(hit<.5)return vec4(0.);float a=t-s,b=t;for(int i=0;i<5;i++){float m=(a+b)*.5;vec4 c=uPVP*vec4(P+R*m,1.);vec2 q=c.xy/c.w*.5+.5;float z=texelFetch(uPrev,ivec2(q*sz),0).a;if(c.w>z){b=m;uv=q;}else a=m;}
-vec2 e=smoothstep(vec2(0.),vec2(.10,.07),uv)*smoothstep(vec2(1.),vec2(.90,.93),uv);return vec4(textureLod(uPrev,uv,clamp(ro*7.+log2(1.+t*ro*.6),0.,6.)).rgb,e.x*e.y*smoothstep(-.3,-.05,R.y));}
+vec2 e=smoothstep(vec2(0.),vec2(.10,.07),uv)*smoothstep(vec2(1.),vec2(.90,.93),uv);return vec4(textureLod(uPrev,uv,clamp(ro*7.+log2(1.+t*ro*.6),0.,6.)).rgb,yk*e.x*e.y*smoothstep(-.3,-.05,R.y));}
 #endif
 #ifdef NDL
 uniform vec4 uDL[NDL],uDC[NDL],uDD[NDL];uniform int uDN;

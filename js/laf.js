@@ -22,6 +22,8 @@ const YER = [
   ['Doğudaki sazlıkta timsah var. Tahta yoldan sakın ayrılma.', 'There are crocodiles in the marsh out east. Don\'t leave the boardwalk.', 905, 545],
   ['Açıkta bir yat duruyor, geceleri müziği kıyıya kadar geliyor. Tekneyle yanaşabilirsin.', 'There\'s a yacht out there, you can hear the music at night. You can pull up in a boat.', -170, 590],
   ['Eski Mahalle\'de her gün semt pazarı kuruluyor. Akşama doğru git, fiyatlar yarıya iniyor.', 'There\'s a street market in the Old Quarter every day. Go towards evening, prices drop by half.', -478, 320],
+  ['Merkez parkındaki kuleye çıktın mı? Cam asansör, tepede rüzgâr, ayağının altında bütün şehir.', 'Been up the tower in Central Park? Glass lift, wind in your face, the whole city below.', 6, 274],
+  ['Havaraya bin, caddelerin üstünden denize kadar gidiyor. En önde otur.', 'Take the skyrail, it glides over the avenues down to the sea. Sit at the front.', 25, -28],
   ['Tepelere çık, şehrin en güzel manzarası orada.', 'Go up to the hills, best view of the city.', 120, -610],
   ['Havalimanı adasında küçük uçak satıyorlar. Köprüden geç, sapağı kaçırma.', 'They sell small planes on the airport island. Cross the bridge.', 138, 900]];
 export class Laf {
