@@ -18,7 +18,7 @@ export class Bilet {
   // botun iki yanaşma yeri; odadaki her oyuncunun botu ayrı sıraya girer
   rih(k) { const i = G.net ? G.net.id % 3 : 0; return k ? { x: YX - 31.75 - i * 2.6, z: YZ } : { x: this.I.x + this.I.w + 1.3, z: this.I.z1 - 4 - i * 7.5 }; }
   yol(k) { const r = this.rih(k), p = this.rih(0); return k ? [[p.x + 5, this.I.z1 + 16], [YX - 48, YZ - 6], [r.x, r.z]] : [[YX - 46, YZ - 14], [p.x + 9, this.I.z1 + 18], [r.x, r.z]]; }
-  kur(k) { const r = this.rih(k), v = G.sim.spawnCar('bot', r.x, r.z, 0, 0x1c2f4a); v.y = v.py = 0; v.mode = 'free'; v.keep = 1; v.job = 1; v.res = 1; v.npc = { sk: 'sofor', ti: 2 }; v.hb = 1; this.B = { v, k, yl: null, t: 0 }; }
+  kur(k) { const r = this.rih(k), v = G.sim.spawnCar('bot', r.x, r.z, 0, 0x1c2f4a); v.y = v.py = 0; v.mode = 'free'; v.keep = 1; v.job = 1; v.res = 1; v.npc = { sk: 'james', ti: 2 }; v.hb = 1; this.B = { v, k, yl: null, t: 0 }; }
   kaldir() { const B = this.B; if (!B) return; this.B = null; if (G.vehs.has(B.v.id)) { B.v.keep = 0; B.v.job = 0; B.v.res = 0; B.v.gone = 1; } }
   update(dt) {
     if (!G.playing) return; const m = G.me, J = G.jobs, ic = m.y < -100, dp = ic ? 1e9 : hy(m.x - this.I.x, m.z - this.I.z1), dy = ic ? 1e9 : hy(m.x - YX, m.z - YZ); if (this.tur() && !P.yb && !this.hb && this.parti()) { this.hb = 1; G.ui.sub(T_('Ay Işığı', 'The Moonlight'), T_('Parti başladı. Servis botu iskelede seni bekliyor.', 'The party has started. The shuttle boat is waiting at the pier.')); }
