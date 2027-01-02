@@ -26,6 +26,7 @@ export const ACH = [
   ['ev', ['Ev sahibi', 'Homeowner'], ['Bir ev al', 'Buy a home'], 500, () => P.own.some(i => G.map.pois[i]?.t == 'ev')],
   ['isy', ['Patron', 'The boss'], ['Bir iş yeri al', 'Buy a business'], 1000, () => P.own.some(i => G.map.pois[i]?.t == 'isyeri')],
   ['gar', ['Koleksiyoncu', 'Collector'], ['3 araç satın al', 'Own 3 vehicles'], 1500, () => P.garage.length >= 3],
+  ['sel', ['Cana yakın', 'People person'], ['20 kişiyle selamlaş', 'Say hi to 20 people'], 500, () => (S().sel || 0) >= 20],
   ['iyi', ['Mahallenin iyisi', 'Good neighbor'], ['3 kişiye yardım et', 'Help 3 people'], 800, () => (S().iyi || 0) >= 3],
   ['pilot', ['Bulutların üstünde', 'Above the clouds'], ['Bir hava aracıyla 200 m yüksel', 'Climb to 200 m in an aircraft'], 800, () => G.me.veh && (G.me.veh.t.heli || G.me.veh.t.plane) && G.me.y > 200],
   ['zirve', ['Zirvede', 'At the summit'], ['Dağın tepesine yürü', 'Walk to a mountain top'], 600, () => !G.me.veh && !G.me.air && G.me.y > 105],
