@@ -8,7 +8,7 @@ import { patch, U } from './mats.js';
 import { mrg, bx } from './world.js';
 const hy = Math.hypot;
 export class Halk {
-  constructor(scene, Q) { this.Q = Q; this.K = new Kalabalik(scene, Q, { max: [24, 70, 160, 280][Q.id] }); G.halk = this; this.Y = []; this.N = [12, 42, 100, 190][Q.id]; this.t = 0; this.ilk = 40; this.trafik(scene); }
+  constructor(scene, Q) { this.Q = Q; this.K = new Kalabalik(scene, Q, { max: [26, 90, 220, 380][Q.id] }); G.halk = this; this.Y = []; this.N = [14, 54, 150, 260][Q.id]; this.t = 0; this.ilk = 40; this.trafik(scene); }
   // uzaktan akan trafik: gündüz küçük arabalar, gece far ve stop ışıkları; yeri köşe gölgelendiricisi bulur
   trafik(scene) {
     const M = G.map, A = [], B = [], C = []; let n = 0; for (const e of M.edges) { const ps = e.pts, st = e.cls == 'art' ? 44 : e.cls == 'str' ? 92 : 120; for (const d of [1, -1]) { const ph = n * 37.7 % st; n++; for (let i = 0; i + 1 < ps.length; i++) { const a = ps[i], b = ps[i + 1], l = hy(b[0] - a[0], b[1] - a[1]); if (l < 1) continue; const w = e.cls == 'art' ? 3.9 : e.cls == 'bridge' ? 2.8 : e.half * .36, nx = -(b[1] - a[1]) / l * w * d, nz = (b[0] - a[0]) / l * w * d, y = (p, k) => e.prof && e.cls == 'bridge' ? e.prof[k] : M.hAt(p[0], p[1]); const pa = [a[0] + nx, y(a, i) + .1, a[1] + nz], pb = [b[0] + nx, y(b, i + 1) + .1, b[1] + nz]; if (d > 0) { A.push(...pa); B.push(...pb); C.push(e.cum[i], l, st, ph); } else { A.push(...pb); B.push(...pa); C.push(e.len - e.cum[i + 1], l, st, ph); } } } }
