@@ -34,6 +34,7 @@ export const ACH = [
   ['esnaf', ['Esnaf', 'Shopkeeper'], ['Kendi dükkânını aç', 'Own a shop'], 1500, () => (P.dk || []).length > 0],
   ['evsahip', ['Ev sahibi', 'Homeowner'], ['Arsana bir bina diktir', 'Finish a building on your land'], 2500, () => (S().ev || 0) > 0],
   ['usta', ['İşinin ustası', 'Master of the trade'], ['Tezgâhta 50 müşteriye hizmet ver', 'Serve 50 customers at a counter'], 2000, () => (S().mus || 0) >= 50],
+  ['pazar', ['Pazar müdavimi', 'Market regular'], ['Semt pazarından 15 kez alışveriş yap', 'Buy 15 things at the street market'], 600, () => (S().pazar || 0) >= 15], ['pzl', ['Sıkı pazarlıkçı', 'Hard bargainer'], ['Pazarda 10 pazarlığı kazan', 'Win 10 haggles at the market'], 700, () => (S().pzl || 0) >= 10],
   ['balik', ['Balıkçı', 'Fisherman'], ['İskelede 10 balık tut', 'Catch 10 fish at a pier'], 900, () => (S().balik || 0) >= 10],
   ['foto', ['Fotoğrafçı', 'Photographer'], ['Fotoğraf çek', 'Take a photo'], 100, () => (S().foto || 0) >= 1],
   ['hik', ['Şehrin sahibi', 'Owner of the city'], ['Bütün görevleri bitir', 'Finish every mission'], 10000, () => P.ms >= 11],

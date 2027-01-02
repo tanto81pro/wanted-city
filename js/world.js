@@ -86,6 +86,7 @@ export class World {
     for (const [k, g] of W) if (g.c) this.add(g.geo(), M[k.split('|')[0]], { far: 1400 });
   }
   park(b, g) { // çapraz yürüyüş yolu, havuz
+    if (this.m.paz && this.m.paz.b == b.id) return;
     const m = this.m, o = m.obb(b.inn), u = o.u, v = [-u[1], u[0]], [cx, cz] = b.c; const clip = Q => { let P = Q; return P; }; for (const [d, L] of [[u, o.w], [v, o.d]]) { const w = 2.2, n = [-d[1], d[0]]; let P = b.inn; P = m.cut(P, [cx + n[0] * w, cz + n[1] * w], [-n[0], -n[1]])[0]; if (P.length > 2) P = m.cut(P, [cx - n[0] * w, cz - n[1] * w], n)[0]; if (P.length > 2) this.surf(g, P, .185, 9); }
     const R = 7.5, C = []; for (let i = 0; i < 24; i++) C.push([cx + Math.cos(i / 24 * 6.2832) * R, cz + Math.sin(i / 24 * 6.2832) * R]); this.surf(g, C, .195, 9); const y = m.hAt(cx, cz) + .2; const L = [colG(new T.TorusGeometry(4.2, .28, 8, 32).rotateX(Math.PI / 2).translate(cx, y + .35, cz), 0xc9c4ba), colG(new T.CylinderGeometry(4.2, 4.2, .6, 32, 1, true).translate(cx, y + .1, cz), 0xb9b4aa), cy(.35, .6, 1.8, cx, y + .8, cz, 0xc9c4ba, 14), colG(new T.CylinderGeometry(1.3, .4, .35, 20).translate(cx, y + 1.8, cz), 0xc9c4ba)]; this.add(mrg(L), this.M.trim, { cast: 1, far: 420 }); const w = new T.Mesh(new T.CircleGeometry(4.1, 32).rotateX(-Math.PI / 2).translate(cx, y + .32, cz), this.pool ||= patch(new T.MeshStandardMaterial({ color: 0x14506a, roughness: .06 }), { key: 'pool', wet: 0, snow: 0, norm: '{vec2 n=texture2D(uNoise,vWP.xz/2.5+uTime*.04).rg-.5;normal=normalize((viewMatrix*vec4(normalize(vec3(n.x*.4,1.,n.y*.4)),0.)).xyz);}' })); this.root.add(w); m.fount ||= []; m.fount.push([cx, y + 2, cz]); m.near(cx, cz, 5, q => q.c.push({ x: cx, z: cz, r: 4.3, h: 1, y: y - .3 })); if (b.pond) { /* geniş park: ek tur yolu */ const Q = m.inset(b.inn, 9); if (Q && Q.length < 60) { } }
   }
@@ -208,9 +209,9 @@ export class World {
   }
   extras() { // gizli paketler ve mekân işaretleri oyun tarafında; burada bulutsu ışık kubbesi yok
     this.bakeImp(); }
-  breakProp(p, dx = 0, dz = 1) { if (p.off) return; p.off = 1; p.kt = this.sure || 0; p.col.off = 1; p.fall = { t: 0, dx, dz }; (this.falling ||= []).push(p); (this.kirik ||= []).push(p); }
+  breakProp(p, dx = 0, dz = 1) { if (p.off) return; p.off = 1; p.kt = this.sure || 0; p.col.off = 1; if (p.kol) for (const c of p.kol) c.off = 1; if (p.kir) p.kir(dx, dz); p.fall = { t: 0, dx, dz }; (this.falling ||= []).push(p); (this.kirik ||= []).push(p); }
   // kırılan direk ve tezgâhlar bir süre sonra, kimse görmezken yerine konur
-  onar(p) { if (!p.off) return; p.off = 0; p.col.off = 0; p.fall = null; if (this.falling) this.falling = this.falling.filter(q => q !== p); this.kirik = (this.kirik || []).filter(q => q !== p); _q.setFromAxisAngle(Y, p.a || 0); _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(1, 1, 1)); for (const [o, i] of p.im || []) { o.setMatrixAt(i, _m); o.instanceMatrix.needsUpdate = true; } }
+  onar(p) { if (!p.off) return; p.off = 0; p.col.off = 0; if (p.kol) for (const c of p.kol) c.off = 0; if (p.yap) p.yap(); p.fall = null; if (this.falling) this.falling = this.falling.filter(q => q !== p); this.kirik = (this.kirik || []).filter(q => q !== p); _q.setFromAxisAngle(Y, p.a || 0); _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(1, 1, 1)); for (const [o, i] of p.im || []) { o.setMatrixAt(i, _m); o.instanceMatrix.needsUpdate = true; } }
   onarim(dt, x, z) { this.sure = (this.sure || 0) + dt; if (!this.kirik || (this.ot = (this.ot || 0) - dt) > 0) return; this.ot = 3; for (const p of this.kirik) if (this.sure - p.kt > 240 && Math.hypot(p.x - x, p.z - z) > 160) { this.onar(p); break; } }
   // ---- her kare
   update(dt, cam, focus, h, W) {
