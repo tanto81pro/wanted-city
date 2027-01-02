@@ -52,7 +52,11 @@ export function kabart(g) {
 }
 // eşik: gövdenin en altı boyasız plastiktir; sınır piksel başına çizildiği için keskin durur
 export const ESIK = `if(id==10){float e=1.-smoothstep(-.004,.004,vOp.y-mix(.232,vOp.z<0.?.288:.196,vM.y));k*=1.-e;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.020,.021,.024),e);}`;
-export const KABART = `if(int(vM.w*255.+.5)==10){vec3 p=vOp;float y=p.y,q=vM.z*2.-1.,ax=abs(p.x),yl=.752-.020*p.z;float h=vM.y*(.030*(1.-smoothstep(.545,.600,y))*smoothstep(.12,.26,y)-.007*exp(-pow((y-.612)/.014,2.)))+max(0.,-q)*(-.013*smoothstep(-.20,-.005,y-yl)*(1.-smoothstep(-.005,.030,y-yl))+.011*(1.-smoothstep(.32,.38,y)))+max(0.,q)*.011*(1.-smoothstep(0.,.030,ax-.47+.10*(p.z-1.2)))*(1.-smoothstep(.008,.022,fwidth(ax)));h*=smoothstep(75.,30.,length(vViewPosition));vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);normal=normalize(abs(det)*normal-sign(det)*(dFdx(h)*r1+dFdy(h)*r2));}`;
+export const KFN = 'float st_(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return 6.*t*(1.-t)/(b-a);}';
+// eğim elle türetilir (ekran farkı alınmaz): kırım çizgileri noktalanmaz
+export const KABART = `if(int(vM.w*255.+.5)==10){vec3 p=vOp;float y=p.y,q=vM.z*2.-1.,u=(y-.612)/.014,v=y-.752+.020*p.z,wS=max(0.,-q),wH=max(0.,q),hx=abs(p.x)-.47+.10*(p.z-1.2);
+float gy=vM.y*(.030*((1.-smoothstep(.545,.600,y))*st_(.12,.26,y)-st_(.545,.600,y)*smoothstep(.12,.26,y))+exp(-u*u)*u);float gs=-.013*(st_(-.20,-.005,v)*(1.-smoothstep(-.005,.030,v))-smoothstep(-.20,-.005,v)*st_(-.005,.030,v));gy+=wS*(gs-.011*st_(.32,.38,y));float gh=-wH*.010*st_(0.,.045,hx)*(1.-smoothstep(.010,.026,fwidth(hx)));
+vec3 g=vec3(sign(p.x)*gh,gy,wS*gs*.020+gh*.10)*smoothstep(75.,30.,length(vViewPosition));vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);normal=normalize(abs(det)*normal-sign(det)*(dot(g,dFdx(vOp))*r1+dot(g,dFdy(vOp))*r2));}`;
 
 export function yuz(tur, g, l, F) {
   const K = kabuk(g), o = [], v = new T.Vector3(), D = (x, y, z) => { v.set(x, y, z); F && F(v); return [v.x, v.y, v.z]; }, N = k => l ? Math.max(1, Math.round(k * .55)) : k, yk = l ? 2.6 : 1;
