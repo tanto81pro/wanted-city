@@ -214,8 +214,10 @@ export function buildMap() {
   // su araçları: yerler sona eklenir, eski kayıtlardaki sıra bozulmaz
   openP('uretim', M.tahX + 55.3, 569, 0, { sp: 'perv', y: 0 }); for (const [x, k] of [[-420, 8], [-420, 12], [480, -8]]) openP('uretim', x + k, coastZ(x) + 24, Math.PI, { sp: 'jet', y: 0 }); openP('manzara', M.tahX + 64, 560, 0, { n: ['Sazlık', 'The Marsh'] });
   // gece buluşması: batı çıkışındaki eski tır parkı, her şeyden sonra boyanır ki eski yerler değişmesin
-  { const B = M.bul = { x: -801, z: 388 }, D = B.P = [[B.x - 43, B.z - 47], [B.x + 38, B.z - 47], [B.x + 38, B.z - 6.5], [B.x + 55, B.z - 6.5], [B.x + 55, B.z + 6.5], [B.x + 38, B.z + 6.5], [B.x + 38, B.z + 47], [B.x - 43, B.z + 47]]; polyFill(D, S.LOT, v => v != S.ROAD && v != S.WALK); const f = t => !(t[0] > B.x - 47 && t[0] < B.x + 58 && t[1] > B.z - 51 && t[1] < B.z + 51); M.trees = M.trees.filter(f); M.forest = M.forest.filter(f); M.props = M.props.filter(o => !(o.x > B.x - 47 && o.x < B.x + 50 && o.z > B.z - 51 && o.z < B.z + 51)); openP('manzara', B.x + 30, B.z, 0, { n: ['Eski Tır Parkı', 'Old Truck Park'] }); }
+  { const B = M.bul = { x: -801, z: 388 }, D = B.P = [[B.x - 43, B.z - 47], [B.x + 38, B.z - 47], [B.x + 38, B.z - 6.5], [B.x + 55, B.z - 6.5], [B.x + 55, B.z + 6.5], [B.x + 38, B.z + 6.5], [B.x + 38, B.z + 47], [B.x - 43, B.z + 47]]; polyFill(D, S.LOT, v => v != S.ROAD && v != S.WALK); const f = t => !(t[0] > B.x - 47 && t[0] < B.x + 58 && t[1] > B.z - 51 && t[1] < B.z + 51); M.trees = M.trees.filter(f); M.forest = M.forest.filter(f); M.props = M.props.filter(o => { const k = o.x > B.x - 47 && o.x < B.x + 50 && o.z > B.z - 51 && o.z < B.z + 51; if (k && o.col) o.col.off = 1; return !k; }); openP('manzara', B.x + 30, B.z, 0, { n: ['Eski Tır Parkı', 'Old Truck Park'] }); }
   // açıktaki yat ve yanındaki jet skiler
   openP('manzara', -198, 792, 0, { n: ['Ay Işığı Yatı', 'The Moonlight Yacht'] }); for (const z of [786.4, 797.6]) openP('uretim', -203, z, -Math.PI / 2, { sp: 'jet', y: 0 });
+  // ağ iletileri eşyayı numarasıyla anar: silinenlerden sonra numara sıraya eşitlenir
+  M.props.forEach((p, i) => { p.id = i; });
   return M;
 }
