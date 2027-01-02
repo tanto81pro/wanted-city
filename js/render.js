@@ -7,7 +7,7 @@ import { mrg, cy, bx, colG } from './world.js';
 import { GUNS } from './guns.js';
 const _v = new V3();
 // far ve stop yükseklikleri: ışık parlaması gerçek lambanın üstüne düşsün
-const LY = { sedan: [.72, .87], taksi: [.72, .87], polis: [.72, .87], hatch: [.74, .90], spor: [.68, .79], super: [.66, .775], cabrio: [.67, .78], van: [.92, 1.18], dolmus: [.92, 1.18], ambulans: [.92, 1.18], otobus: [.85, 1.12], kamyon: [.72, .78], cekici: [.72, .84], itfaiye: [.72, .80], suv: [1.08, 1.15], kamyonet: [1.08, .98] };
+const LY = { sedan: [.72, .87], taksi: [.72, .87], polis: [.72, .87], hatch: [.74, .90], spor: [.68, .79], super: [.66, .775], cabrio: [.67, .78], van: [.92, 1.18], dolmus: [.92, 1.18], ambulans: [.92, 1.18], otobus: [.85, 1.12], kamyon: [.72, .78], cekici: [.72, .84], itfaiye: [.72, .80], suv: [1.08, 1.15], kamyonet: [1.08, .98], klasik: [.80, .80], kas: [.65, .76], arazi: [.70, 1.0], steysin: [.72, .90], mini: [.72, .92], limuzin: [.72, .87] };
 export class Rend {
   constructor(scene, Q) { this.dvs = new Set(); this.s = scene; this.Q = Q; this.pt = 0; this.capM = null; this.chut = new Map(); this.tags = new Map(); this.pickM = {}; }
   skin(n) { return typeof n == 'number' ? SKINS[n % SKINS.length][0] : n; }

@@ -6,7 +6,7 @@ import { bx, mrg } from './world.js';
 export const NEON = [null, ['Turkuaz', 'Cyan', [.05, .85, 1], '#1fe0ff'], ['Pembe', 'Pink', [1, .07, .5], '#ff3fa0'], ['Mor', 'Purple', [.46, .08, 1], '#9a4dff'], ['Mavi', 'Blue', [.05, .2, 1], '#3f6bff'], ['Yeşil', 'Green', [.08, 1, .16], '#38f06a'], ['Kırmızı', 'Red', [1, .04, .03], '#ff3b30'], ['Turuncu', 'Orange', [1, .36, .03], '#ff9a2e'], ['Beyaz', 'White', [.85, .92, 1], '#f2f6ff'], ['Gökkuşağı', 'Rainbow', null, 'linear-gradient(90deg,#ff3b30,#ffd24a,#38f06a,#1fe0ff,#9a4dff)']];
 export const KANAT = [null, ['Dudak', 'Lip'], ['GT kanat', 'GT wing'], ['Yarış kanadı', 'Race wing']];
 export const CINS = [['Parlak', 'Gloss'], ['Mat', 'Matte'], ['Krom', 'Chrome'], ['Bukalemun', 'Chameleon']];
-export const neoI = t => (t.na || 0) + (t.nb || 0) * 4, neoK = (t, i) => { t.na = i & 3; t.nb = i >> 2; }, kanatli = v => /^(hatch|sedan|taksi|suv|spor|super|cabrio)$/.test(v.type || v);
+export const neoI = t => (t.na || 0) + (t.nb || 0) * 4, neoK = (t, i) => { t.na = i & 3; t.nb = i >> 2; }, kanatli = v => /^(hatch|sedan|taksi|suv|spor|super|cabrio|klasik|kas|arazi|steysin|mini)$/.test(v.type || v);
 const C6 = (h, o) => { for (let k = 0; k < 3; k++) o[k] = Math.min(1, Math.max(.02, Math.abs(((h + [0, 2 / 3, 1 / 3][k]) * 6) % 6 - 3) - 1)); return o; };
 export class Susle {
   constructor(scene, Q) {
